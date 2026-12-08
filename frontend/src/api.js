@@ -32,5 +32,6 @@ export const api = {
   jam: (body) => req("/纸道/卡纸", { method: "POST", body: JSON.stringify(body) }),
   verify: () => req("/合缝"),
   events: () => req("/事记"),
+  receipts: (jobId) => req(jobId ? `/回执?job_id=${jobId}` : "/回执"),
   health: () => req("/健康"),
 };

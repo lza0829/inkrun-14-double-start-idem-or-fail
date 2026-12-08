@@ -17,6 +17,7 @@ class PolicyBody(BaseModel):
     jam_fate: str = "卡纸挂起"
     cancel_releases: bool = True
     requeue_front: bool = False
+    dup_confirm_rule: str | None = None
 
 
 class JamBody(BaseModel):
@@ -107,3 +108,8 @@ def api_verify():
 @router.get("/事记")
 def api_events():
     return spool.list_events()
+
+
+@router.get("/回执")
+def api_receipts(job_id: int | None = None):
+    return spool.list_receipts(job_id)

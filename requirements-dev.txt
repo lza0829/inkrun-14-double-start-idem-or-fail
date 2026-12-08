@@ -1,0 +1,4 @@
+# 验收袋运行依赖（运行时容器不需要）
+-r backend/requirements.txt
+httpx>=0.27
+pytest>=8.0
